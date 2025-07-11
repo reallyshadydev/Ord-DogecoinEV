@@ -14,12 +14,11 @@ pub(crate) fn run(options: Options) -> SubcommandResult {
 
   let inscriptions = index.get_inscriptions(None)?;
   let unspent_outputs = index.get_unspent_outputs(Wallet::load(&options)?)?;
-
   let explorer = match options.chain() {
-    Chain::Mainnet => "https://pepinals.com/inscription/",
+    Chain::Mainnet => "https://ord-dogecoinev.io/inscription/",
     Chain::Regtest => "http://localhost/inscription/",
     Chain::Signet => "https://localhost/inscription/",
-    Chain::Testnet => "https://testnet.pepinals.com/inscription/",
+    Chain::Testnet => "https://localhost/inscription/",
   };
 
   let mut output = Vec::new();
